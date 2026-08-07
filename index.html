@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INFLUENCE | Top Creators Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        neonCyan: '#00F0FF',
+                        neonPink: '#FF007A',
+                        neonViolet: '#8A2BE2',
+                        neonYellow: '#FFE600',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #050508;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        .bright-card {
+            background: #0d0d14;
+            border: 2px solid #1a1a28;
+        }
+        .glow-cyan {
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.3);
+            border-color: #00F0FF;
+        }
+        .glow-pink {
+            box-shadow: 0 0 30px rgba(255, 0, 122, 0.3);
+            border-color: #FF007A;
+        }
+        .glow-violet {
+            box-shadow: 0 0 30px rgba(138, 43, 226, 0.3);
+            border-color: #8A2BE2;
+        }
+        .glow-yellow {
+            box-shadow: 0 0 30px rgba(255, 230, 0, 0.3);
+            border-color: #FFE600;
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-16">
+
+    <!-- Header -->
+    <header class="p-6 max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 border-b border-neutral-800">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-neonCyan flex items-center justify-center font-black text-black text-xl shadow-[0_0_15px_#00F0FF]">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+            <h1 class="text-3xl font-black tracking-wider text-white">INFLUENCE<span class="text-neonCyan">.LAB</span></h1>
+        </div>
+        
+        <!-- Category Filters -->
+        <div class="flex gap-2 flex-wrap" id="filter-buttons">
+            <button onclick="filterNiche('all')" class="niche-btn active px-5 py-2 rounded-xl text-xs font-black uppercase tracking-wider bg-neonCyan text-black transition-all">All Creators</button>
+            <button onclick="filterNiche('fashion')" class="niche-btn px-5 py-2 rounded-xl text-xs font-black uppercase tracking-wider bright-card text-white hover:border-neonPink transition-all">Fashion & Style</button>
+            <button onclick="filterNiche('tech')" class="niche-btn px-5 py-2 rounded-xl text-xs font-black uppercase tracking-wider bright-card text-white hover:border-neonCyan transition-all">Tech & Gaming</button>
+            <button onclick="filterNiche('fitness')" class="niche-btn px-5 py-2 rounded-xl text-xs font-black uppercase tracking-wider bright-card text-white hover:border-neonYellow transition-all">Fitness & Lifestyle</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-6 pt-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Spotlight Creator Banner -->
+        <section class="lg:col-span-12 bright-card rounded-3xl p-8 sm:p-12 relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8 glow-pink transition-all duration-300" id="main-banner">
+            
+            <div class="z-10 space-y-4 max-w-xl">
+                <span id="banner-tag" class="px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-widest bg-black text-neonPink border-2 border-neonPink inline-block">
+                    🔥 Featured Influencer
+                </span>
+                <h2 id="banner-name" class="text-4xl sm:text-6xl font-black tracking-tight text-white">Aria Vance</h2>
+                <p id="banner-bio" class="text-neutral-300 text-base leading-relaxed font-medium">Digital fashion icon & visual artist. Setting trends across Tokyo, London, and New York.</p>
+                
+                <!-- Social Stats -->
+                <div class="flex gap-6 pt-2">
+                    <div>
+                        <p class="text-xs text-neutral-400 font-bold uppercase">Followers</p>
+                        <p id="banner-followers" class="text-2xl font-black text-neonCyan">3.8M</p>
+                    </div>
+                    <div>
+                        <p class="text-xs text-neutral-400 font-bold uppercase">Engagement</p>
+                        <p id="banner-engagement" class="text-2xl font-black text-neonYellow">8.4%</p>
+                    </div>
+                    <div>
+                        <p class="text-xs text-neutral-400 font-bold uppercase">Platform</p>
+                        <p id="banner-platform" class="text-2xl font-black text-neonPink">Instagram</p>
+                    </div>
+                </div>
+
+                <div class="flex gap-4 pt-4">
+                    <button onclick="connectAction()" class="px-8 py-4 rounded-2xl bg-neonPink text-white font-black text-xs uppercase tracking-widest hover:scale-105 transition-all shadow-[0_0_20px_#FF007A]">
+                        Collaborate <i class="fa-solid fa-paper-plane ml-2"></i>
+                    </button>
+                    <button class="px-8 py-4 rounded-2xl bg-black border-2 border-neutral-700 text-white font-black text-xs uppercase tracking-widest hover:border-white transition-all">
+                        View Media Kit
+                    </button>
+                </div>
+            </div>
+
+            <!-- Influencer Photo Frame -->
+            <div class="z-10 w-full md:w-80 h-96 bg-black rounded-2xl border-4 border-neutral-800 overflow-hidden relative shadow-2xl">
+                <img id="banner-img" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" alt="Influencer Photo" class="w-full h-full object-cover transition-all duration-500">
+                <div class="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-black via-black/60 to-transparent">
+                    <p class="text-xs font-black uppercase text-neonPink tracking-widest">Verified Creator</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Influencer Roster Cards -->
+        <section class="lg:col-span-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="card-grid">
+            
+            <!-- Card 1 -->
+            <div class="card fashion bright-card rounded-2xl p-5 border-2 border-neutral-800 hover:border-neonPink transition-all cursor-pointer group" onclick="selectInfluencer(0)">
+                <div class="h-64 rounded-xl overflow-hidden mb-4 border-2 border-neutral-800 group-hover:border-neonPink transition-all relative">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+                <span class="text-xs font-black text-neonPink uppercase tracking-widest">Fashion & Style</span>
+                <h3 class="font-black text-xl text-white mt-1">Aria Vance</h3>
+                <p class="text-xs text-neutral-400 font-bold mt-1">3.8M Followers • Instagram</p>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card tech bright-card rounded-2xl p-5 border-2 border-neutral-800 hover:border-neonCyan transition-all cursor-pointer group" onclick="selectInfluencer(1)">
+                <div class="h-64 rounded-xl overflow-hidden mb-4 border-2 border-neutral-800 group-hover:border-neonCyan transition-all relative">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+                <span class="text-xs font-black text-neonCyan uppercase tracking-widest">Tech & Gaming</span>
+                <h3 class="font-black text-xl text-white mt-1">Leo Chen</h3>
+                <p class="text-xs text-neutral-400 font-bold mt-1">1.5M Subscribers • YouTube</p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card fitness bright-card rounded-2xl p-5 border-2 border-neutral-800 hover:border-neonYellow transition-all cursor-pointer group" onclick="selectInfluencer(2)">
+                <div class="h-64 rounded-xl overflow-hidden mb-4 border-2 border-neutral-800 group-hover:border-neonYellow transition-all relative">
+                    <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+                <span class="text-xs font-black text-neonYellow uppercase tracking-widest">Fitness & Lifestyle</span>
+                <h3 class="font-black text-xl text-white mt-1">Maya Patel</h3>
+                <p class="text-xs text-neutral-400 font-bold mt-1">2.1M Followers • TikTok</p>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="card fashion bright-card rounded-2xl p-5 border-2 border-neutral-800 hover:border-neonViolet transition-all cursor-pointer group" onclick="selectInfluencer(3)">
+                <div class="h-64 rounded-xl overflow-hidden mb-4 border-2 border-neutral-800 group-hover:border-neonViolet transition-all relative">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+                <span class="text-xs font-black text-neonViolet uppercase tracking-widest">Streetwear & Urban</span>
+                <h3 class="font-black text-xl text-white mt-1">KAI</h3>
+                <p class="text-xs text-neutral-400 font-bold mt-1">950K Followers • Twitch & IG</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+        const creators = [
+            {
+                name: "Aria Vance",
+                bio: "Digital fashion icon & visual artist. Setting trends across Tokyo, London, and New York.",
+                followers: "3.8M",
+                engagement: "8.4%",
+                platform: "Instagram",
+                tagColor: "#FF007A",
+                glowClass: "glow-pink",
+                img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                name: "Leo Chen",
+                bio: "Next-gen hardware reviewer, setup designer, and AI tech enthusiast.",
+                followers: "1.5M",
+                engagement: "11.2%",
+                platform: "YouTube",
+                tagColor: "#00F0FF",
+                glowClass: "glow-cyan",
+                img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                name: "Maya Patel",
+                bio: "Holistic wellness guide, athletics coach, and everyday functional movement advocate.",
+                followers: "2.1M",
+                engagement: "9.6%",
+                platform: "TikTok",
+                tagColor: "#FFE600",
+                glowClass: "glow-yellow",
+                img: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                name: "KAI",
+                bio: "High-contrast streetwear stylist, sneaker collaborator, and music curator.",
+                followers: "950K",
+                engagement: "14.1%",
+                platform: "Twitch",
+                tagColor: "#8A2BE2",
+                glowClass: "glow-violet",
+                img: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80"
+            }
+        ];
+
+        function selectInfluencer(idx) {
+            const c = creators[idx];
+            const banner = document.getElementById('main-banner');
+            const tag = document.getElementById('banner-tag');
+
+            document.getElementById('banner-name').innerText = c.name;
+            document.getElementById('banner-bio').innerText = c.bio;
+            document.getElementById('banner-followers').innerText = c.followers;
+            document.getElementById('banner-engagement').innerText = c.engagement;
+            document.getElementById('banner-platform').innerText = c.platform;
+            document.getElementById('banner-img').src = c.img;
+
+            // Apply new glow theme & color accents
+            banner.className = `lg:col-span-12 bright-card rounded-3xl p-8 sm:p-12 relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8 transition-all duration-300 ${c.glowClass}`;
+            tag.style.color = c.tagColor;
+            tag.style.borderColor = c.tagColor;
+        }
+
+        function filterNiche(niche) {
+            const cards = document.querySelectorAll('.card');
+            const buttons = document.querySelectorAll('.niche-btn');
+
+            buttons.forEach(b => {
+                b.classList.remove('bg-neonCyan', 'text-black');
+                b.classList.add('bright-card', 'text-white');
+            });
+            event.target.classList.add('bg-neonCyan', 'text-black');
+            event.target.classList.remove('bright-card', 'text-white');
+
+            cards.forEach(card => {
+                if (niche === 'all' || card.classList.contains(niche)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function connectAction() {
+            alert("Opening collaboration request modal...");
+        }
+    </script>
+</body>
+</html>
